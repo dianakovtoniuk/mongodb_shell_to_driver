@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import axios from 'axios';
 
 import Products from '../../components/Products/Products';
+import { API_URL } from '../../config';
 
 class ProductsPage extends Component {
   state = { isLoading: true, products: [] };
@@ -11,7 +12,7 @@ class ProductsPage extends Component {
 
   productDeleteHandler = productId => {
     axios
-      .delete('http://localhost:3100/products/' + productId)
+      .delete(API_URL + '/products/' + productId)
       .then(result => {
         console.log(result);
         this.fetchData();
@@ -26,7 +27,7 @@ class ProductsPage extends Component {
 
   fetchData = () => {
     axios
-      .get('http://localhost:3100/products')
+      .get(API_URL + '/products')
       .then(productsResponse => {
         this.setState({ isLoading: false, products: productsResponse.data });
       })

@@ -9,6 +9,7 @@ import ProductsPage from './pages/Product/Products';
 import ProductPage from './pages/Product/Product';
 import EditProductPage from './pages/Product/EditProduct';
 import AuthPage from './pages/Auth/Auth';
+import { API_URL } from './config';
 
 class App extends Component {
   state = {
@@ -28,9 +29,9 @@ class App extends Component {
     }
     let request;
     if (this.state.authMode === 'login') {
-      request = axios.post('http://localhost:3100/login', authData);
+      request = axios.post(API_URL + '/login', authData);
     } else {
-      request = axios.post('http://localhost:3100/signup', authData);
+      request = axios.post(API_URL + '/signup', authData);
     }
     request
       .then(authResponse => {

@@ -2,13 +2,14 @@ import React, { Component } from 'react';
 import axios from 'axios';
 
 import './Product.css';
+import { API_URL } from '../../config';
 
 class ProductPage extends Component {
   state = { isLoading: true, product: null };
 
   componentDidMount() {
     axios
-      .get('http://localhost:3100/products/' + this.props.match.params.id)
+      .get(API_URL + '/products/' + this.props.match.params.id)
       .then(productResponse => {
         this.setState({ isLoading: false, product: productResponse.data });
       })

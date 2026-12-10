@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: shop-api
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm run start:server
+    envVars:
+      - key: NODE_VERSION
+        value: 16.20.2
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
