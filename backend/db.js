@@ -11,7 +11,10 @@ const initDb = callback => {
     console.log('Database is already initialized!');
     return callback(null, _db);
   }
-  MongoClient.connect(mongoDbUrl)
+  MongoClient.connect(mongoDbUrl, {
+    useNewUrlParser: true,
+    useUnifiedTopology: true
+  })
     .then(client => {
       _db = client;
       callback(null, _db);
